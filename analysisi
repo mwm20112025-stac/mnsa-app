@@ -1,0 +1,23 @@
+import streamlit as st
+import pandas as pd
+
+# إعدادات الصفحة
+st.set_page_config(page_title="MNSA - محلل المقايسات الذكي", layout="wide")
+
+st.title("🏗️ شركة منسا للانشاءات والمقاولات (MNSA)")
+st.subheader("نظام تحليل المقايسات الهندسي الذكي")
+
+# رفع الملف
+uploaded_file = st.file_uploader("ارفع ملف المقايسة هنا (Excel/CSV)", type=['xlsx', 'csv'])
+
+if uploaded_file:
+    # قراءة البيانات (تحليل ذكي لأي نوع بنود)
+    df = pd.read_excel(uploaded_file) if uploaded_file.name.endswith('xlsx') else pd.read_csv(uploaded_file)
+    
+    # التعرف التلقائي على أعمدة (البيان، الكمية، السعر، الإجمالي)
+    # يتم هنا وضع المعادلات الرياضية للتحليل...
+    
+    st.success("تم رفع المقايسة بنجاح")
+    st.write("### ملخص الأرقام")
+    # عرض النتائج في بطاقات (Metrics)
+    st.metric("إجمالي تكلفة المشروع", f"{df.iloc[:, -1].sum():,.2f} ج.م")
