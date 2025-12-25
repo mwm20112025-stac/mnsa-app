@@ -1,0 +1,24 @@
+import streamlit as st
+import pandas as pd
+
+# إعدادات واجهة شركة منسا
+st.set_page_config(page_title="MNSA App", layout="wide")
+st.title("🏗️ شركة منسا للانشاءات والمقاولات")
+st.write("نظام تحليل المقايسات الذكي")
+
+# خانة رفع الملف
+file = st.file_uploader("ارفع ملف المقايسة (Excel)", type=['xlsx'])
+
+if file:
+    # قراءة الملف
+    df = pd.read_excel(file)
+    
+    # عرض إجمالي المقايسة (يفترض أن الإجمالي في آخر عمود)
+    total = df.iloc[:, -1].sum()
+    
+    st.success("✅ تم التحليل بنجاح")
+    st.metric("إجمالي قيمة المشروع", f"{total:,.2f} ج.م")
+    
+    # عرض الجدول
+    st.subheader("تفاصيل بنود المقايسة")
+    st.dataframe(df)
